@@ -1,18 +1,20 @@
-# Host switching tests: "use" closes the old tunnel; offline hosts are skipped and an alternative
-# is suggested (status and browser MCP).
+# Host switching tests: "use" re-points the fixed endpoints; offline hosts are skipped and another
+# host is suggested; the browser MCP starts even when the browser is down.
 
-test_use_closes_previous_tunnel() {
+test_use_repoints_fixed_endpoints() {
   local out
   write_host oficina 100.64.0.2
+  mkdir -p "$WS_SYSTEMD_DIR" && : >"$WS_SYSTEMD_DIR/remote-workstation-tunnel.service"
   out="$(ws use oficina)"
-  assert_contains "$(calls)" "pkill -f ssh -f -N -o ExitOnForwardFailure=yes -L 9222:localhost:9222"
-  assert_contains "$out" "Túnel del navegador a «laptop» cerrado"
-  assert_contains "$out" "/mcp"
+  assert_contains "$(calls)" "docker context update remote --docker host=ssh://oficina"
+  assert_contains "$(calls)" "systemctl --user restart remote-workstation-tunnel.service"
+  assert_contains "$out" "Máquina activa: oficina"
 }
 
-test_use_same_host_keeps_tunnel() {
-  ws use laptop >/dev/null
-  assert_not_contains "$(calls)" "pkill"
+test_use_local_points_docker_to_this_server() {
+  FAKE_OUT_DOCKER_CONTEXT_INSPECT=unix:///var/run/docker.sock ws use local >/dev/null
+  assert_contains "$(calls)" "docker context update remote --docker host=unix:///var/run/docker.sock"
+  assert_eq "$(cat "$WS_CONFIG_DIR/.active-host")" "local"
 }
 
 test_offline_skips_remote_modules() {
@@ -47,12 +49,9 @@ test_online_status_has_no_suggestion() {
   assert_not_contains "$out" " ! "
 }
 
-test_browser_mcp_suggests_host_when_tunnel_fails() {
+test_browser_mcp_warns_but_starts_when_browser_is_down() {
   local out
-  write_host oficina 100.64.0.2
-  out="$(FAKE_RC_CURL=7 FAKE_RC_SSH=255 FAKE_TAILSCALE_DOWN=100.64.0.10 \
-    "$WS_ROOT/bin/browser-mcp.sh" 2>&1 </dev/null)" && fail "debía fallar"
-  assert_contains "$out" "No se pudo abrir el túnel al navegador de «laptop» (puerto 9222)"
-  assert_contains "$out" "«oficina» sí responde (100.64.0.2) → ./workstation.sh use oficina"
-  assert_not_contains "$(calls)" "npx"
+  out="$(FAKE_RC_CURL=7 "$WS_ROOT/bin/browser-mcp.sh" 2>&1 </dev/null)" || true
+  assert_contains "$out" "El navegador no responde en localhost:9222"
+  assert_contains "$(calls)" "npx -y @playwright/mcp@0.0.86 --cdp-endpoint http://localhost:9222"
 }

@@ -1,23 +1,43 @@
-# browser and local-containers module tests.
+# browser (tunnel service), clients and local-containers module tests.
 
-test_browser_enable_registers_mcp() {
+TUNNEL=remote-workstation-tunnel.service
+
+test_browser_enable_installs_tunnel_service() {
   ws enable browser >/dev/null || true
-  assert_contains "$(calls)" "claude mcp add --scope user remote-browser -- $WS_ROOT/bin/browser-mcp.sh"
+  assert_contains "$(cat "$WS_SYSTEMD_DIR/$TUNNEL")" "ExecStart=$WS_ROOT/bin/tunnel.sh"
+  assert_contains "$(calls)" "systemctl --user enable --now $TUNNEL"
 }
 
-test_browser_disable_removes_mcp_and_tunnel() {
-  printf '{"mcpServers":{"remote-browser":{}}}' >"$WS_CLAUDE_CONFIG"
+test_browser_disable_removes_service() {
+  ws enable browser >/dev/null || true
   ws disable browser >/dev/null
-  assert_contains "$(calls)" "claude mcp remove --scope user remote-browser"
-  assert_contains "$(calls)" "pkill -f ssh -f -N -o ExitOnForwardFailure=yes -L 9222:localhost:9222"
+  assert_contains "$(calls)" "systemctl --user disable --now $TUNNEL"
+  [[ ! -f "$WS_SYSTEMD_DIR/$TUNNEL" ]] || fail "la unidad sigue instalada"
 }
 
 test_browser_down_shows_hint() {
   local out
-  printf '{"mcpServers":{"remote-browser":{}}}' >"$WS_CLAUDE_CONFIG"
-  out="$(FAKE_RC_SSH=7 ws status 2>&1)" || true
-  assert_contains "$out" "Chromium no escucha en el puerto 9222"
+  mkdir -p "$WS_SYSTEMD_DIR" && : >"$WS_SYSTEMD_DIR/$TUNNEL"
+  out="$(FAKE_RC_CURL=7 ws status 2>&1)" || true
+  assert_contains "$out" "Chromium de «laptop» no escucha en el puerto 9222"
   assert_contains "$out" "./remote/start-browser.sh"
+}
+
+test_clients_enable_registers_claude() {
+  ws enable clients >/dev/null || true
+  assert_contains "$(calls)" "claude mcp add --scope user remote-browser -- $WS_ROOT/bin/browser-mcp.sh"
+}
+
+test_clients_disable_unregisters_claude() {
+  printf '{"mcpServers":{"remote-browser":{}}}' >"$WS_CLAUDE_CONFIG"
+  ws disable clients >/dev/null
+  assert_contains "$(calls)" "claude mcp remove --scope user remote-browser"
+}
+
+test_clients_status_lists_missing() {
+  local out
+  out="$(ws status 2>&1)" || true
+  assert_contains "$out" "sin registrar en: claude"
 }
 
 test_local_containers_stop_and_start() {

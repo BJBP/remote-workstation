@@ -30,6 +30,10 @@ EOF
 }
 
 mod_status() {
+  if [[ "$HOST_NAME" == "$LOCAL_TARGET" ]]; then
+    ui_row off "$MOD_NAME" "$(t not_applicable_local)"
+    return 2
+  fi
   if ! grep -qxF "$(ssh_marker '>>>')" "$(ssh_config_file)" 2>/dev/null; then
     ui_row off "$MOD_NAME" "$(t ssh_off)" "$(t enable_hint "$MOD_NAME")"
     return 2

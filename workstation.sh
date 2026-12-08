@@ -7,11 +7,12 @@ WS_ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 source "$WS_ROOT/lib/i18n.sh"
 source "$WS_ROOT/lib/ui.sh"
 source "$WS_ROOT/lib/host.sh"
-source "$WS_ROOT/lib/tunnel.sh"
+source "$WS_ROOT/lib/systemd.sh"
+source "$WS_ROOT/lib/target.sh"
 source "$WS_ROOT/lib/reach.sh"
 
-MODULES=(network ssh docker browser local-containers)
-SETUP_MODULES=(network ssh docker browser)
+MODULES=(network ssh docker browser clients local-containers)
+SETUP_MODULES=(network ssh docker browser clients)
 REMOTE_MODULES=(ssh docker browser)   # skipped by status when "network" fails
 
 # Runs mod_<action> of one module in a subshell so modules cannot leak state.
@@ -68,17 +69,12 @@ cmd_status() {
   return "$rc"
 }
 
-# Switches the active host and closes the browser tunnel that still points to the previous one.
+# Switches the active target and re-points the fixed endpoints (Docker "remote", browser tunnel).
 cmd_use() {
-  local previous="" previous_port=""
-  if host_load 2>/dev/null; then previous="$HOST_NAME" previous_port="$CDP_PORT"; fi
   host_use "$1" || return 1
-  printf ' ✔ %s\n' "$(t host_switched "$1")"
-  if [[ -n "$previous" && "$previous" != "$1" ]]; then
-    tunnel_close "$previous_port"
-    printf ' ✔ %s\n' "$(t tunnel_closed "$previous")"
-  fi
-  printf '   → %s\n   → %s\n' "$(t use_setup_hint "$1")" "$(t use_mcp_hint)"
+  target_apply "$1"
+  printf ' ✔ %s\n' "$(t host_switched "$(target_label "$1")")"
+  printf '   → %s\n' "$(t use_setup_hint "$1")"
 }
 
 cmd_hosts() {

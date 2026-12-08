@@ -36,3 +36,10 @@ test_catalogs_have_same_keys() {
   en="$(grep -oE '^\s+\[[a-z_]+\]' "$WS_ROOT/locale/en.sh" | sort)"
   assert_eq "$es" "$en"
 }
+
+test_entry_scripts_are_executable() {
+  local file
+  for file in "$WS_ROOT"/workstation.sh "$WS_ROOT"/bin/*.sh "$WS_ROOT"/remote/*.sh "$WS_ROOT"/tests/run.sh; do
+    [[ -x "$file" ]] || fail "no es ejecutable: ${file#"$WS_ROOT"/}"
+  done
+}

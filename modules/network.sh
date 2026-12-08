@@ -3,6 +3,10 @@
 MOD_NAME=network
 
 mod_status() {
+  if [[ "$HOST_NAME" == "$LOCAL_TARGET" ]]; then
+    ui_row ok "$MOD_NAME" "$(t net_local)"
+    return 0
+  fi
   if ! command -v tailscale >/dev/null; then
     ui_row fail "$MOD_NAME" "$(t net_no_tailscale)" "$(t net_install_hint)"
     return 1
