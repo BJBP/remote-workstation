@@ -1,0 +1,8 @@
+# Local configuration (IPs, users, paths): only the examples are versioned.
+hosts/*.env
+!hosts/example.env
+config/server.env
+.active-host
+
+# Playwright MCP snapshots
+.playwright-mcp/
