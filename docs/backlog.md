@@ -9,6 +9,9 @@
 - **Configuración del usuario fuera del programa** (regla nueva de `Agents`): `hosts/` y
   `config/server.env` viven hoy en la carpeta del repo (sin subir). Pasar el valor por defecto de
   `WS_CONFIG_DIR` a `~/.config/remote-workstation` y migrar lo existente.
+- **Máquina activa implícita**: sin `.active-host`, la activa es la primera por orden alfabético,
+  así que crear un perfil nuevo puede cambiarla sin avisar. Guardar `.active-host` en `setup`.
+- Probar las máquinas en paralelo en `host_suggest` si hay muchos perfiles (5 s por apagada).
 - Integración continua (GitHub Actions) con `tests/run.sh` y ShellCheck si llegan contribuciones.
 
 ## Sin probar

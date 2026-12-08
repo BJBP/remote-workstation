@@ -1,6 +1,6 @@
 # Plan: cambiar de máquina de forma segura
 
-**Estado:** en curso (2026-12-08).
+**Estado:** terminado (2026-12-08). Fases 1–3 hechas.
 
 ## Objetivo
 Que apagar la máquina activa no deje al usuario sin saber qué hacer, y que `use` no deje el
@@ -11,9 +11,10 @@ navegador apuntando a la máquina anterior.
 - Si `network` falla, `status` omite ssh, docker y browser (evita ~30 s de esperas).
 - Se **sugiere** la primera otra máquina de `hosts/` que responda; nunca se cambia sola.
 - `bin/browser-mcp.sh` da la misma sugerencia si el túnel no abre.
+- Tiempo límite del ping: 5 s (con 3 s hubo un falso «no responde» con la laptop inactiva).
 
 ## Pendiente de decidir
-- Probar las máquinas en paralelo si hay muchos perfiles (3 s por máquina apagada).
+- Probar las máquinas en paralelo si hay muchos perfiles (5 s por máquina apagada).
 
 ## Mockup
 ```
@@ -55,5 +56,7 @@ $ ./workstation.sh use oficina
 3. Sugerencia en `browser-mcp.sh`.
 
 ## Verificación
-- Pruebas con comandos falsos para cada caso.
-- Real: perfil de prueba con IP inexistente; medir el tiempo de `status`.
+- 25 pruebas correctas (7 nuevas en `tests/test_switch.sh`).
+- Real: con un perfil de IP inexistente, `status` omite los módulos remotos, sugiere «laptop»
+  y `use` cierra el túnel. Antes, con la máquina apagada, `status` esperaba ~30 s.
+- Encontrado y corregido: `host_active` salía en silencio con varios perfiles bajo `pipefail`.

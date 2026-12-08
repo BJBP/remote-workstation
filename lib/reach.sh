@@ -1,6 +1,6 @@
 # Host reachability over Tailscale. host_ping ADDR prints the latency (fails if no answer);
 # host_suggest CURRENT prints "name addr" of the first other profile that answers.
-REACH_TIMEOUT=3s
+REACH_TIMEOUT=5s   # 3s gave false negatives while Tailscale re-established an idle path
 
 host_ping() {
   local out

@@ -21,6 +21,7 @@ Cada `modules/<nombre>.sh` define `MOD_NAME`, `mod_status`, `mod_enable` y `mod_
 | `lib/ui.sh` | filas de estado y errores |
 | `lib/host.sh` | perfiles `hosts/<máquina>.env`, máquina activa, `config/server.env` |
 | `lib/tunnel.sh` | túnel SSH al puerto CDP del navegador |
+| `lib/reach.sh` | ping por Tailscale y sugerencia de otra máquina que responda |
 | `modules/network.sh` | Tailscale y ping a la estación |
 | `modules/ssh.sh` | bloque marcado en `~/.ssh/config` |
 | `modules/docker.sh` | contexto de Docker y predeterminado |
