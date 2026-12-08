@@ -13,6 +13,7 @@ Módulos: network ssh docker browser local-containers
   [host_missing]='Máquina «%s» no encontrada. Crea %s a partir de hosts/example.env'
   [host_invalid]='Faltan HOST_ADDR o HOST_USER en %s'
   [host_switched]='Máquina activa: %s'
+  [tunnel_failed]='No se pudo abrir el túnel al navegador de «%s» (puerto %s)'
   [tunnel_closed]='Túnel del navegador a «%s» cerrado'
   [use_setup_hint]='./workstation.sh setup   (ssh y docker para %s)'
   [use_mcp_hint]='reinicia Claude Code o usa /mcp → reconectar remote-browser'

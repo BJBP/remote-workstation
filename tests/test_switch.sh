@@ -46,3 +46,13 @@ test_online_status_has_no_suggestion() {
   out="$(ws status 2>&1)" || true
   assert_not_contains "$out" " ! "
 }
+
+test_browser_mcp_suggests_host_when_tunnel_fails() {
+  local out
+  write_host oficina 100.64.0.2
+  out="$(FAKE_RC_CURL=7 FAKE_RC_SSH=255 FAKE_TAILSCALE_DOWN=100.64.0.10 \
+    "$WS_ROOT/bin/browser-mcp.sh" 2>&1 </dev/null)" && fail "debía fallar"
+  assert_contains "$out" "No se pudo abrir el túnel al navegador de «laptop» (puerto 9222)"
+  assert_contains "$out" "«oficina» sí responde (100.64.0.2) → ./workstation.sh use oficina"
+  assert_not_contains "$(calls)" "npx"
+}
