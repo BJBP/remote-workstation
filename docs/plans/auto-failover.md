@@ -1,6 +1,6 @@
 # Plan: varias máquinas con cambio automático
 
-**Estado:** en curso (2026-12-08). Fases 1 y 2 hechas.
+**Estado:** en curso (2026-12-08). Fases 1–3 hechas; falta la 4 (Windows).
 
 ## Objetivo
 Dos estaciones (casa: Linux Mint, casi siempre encendida pero con cortes de internet; trabajo:
@@ -57,6 +57,10 @@ Sin ninguna máquina: `✔ docker «remote» → servidor` y `✖ browser sin m�
 4. Windows con WSL2: `remote/windows/setup.ps1` + `.bat`; se prueba en la laptop del trabajo.
 
 ## Verificación
-- Pruebas con comandos falsos por fase.
-- Real: perfil de prueba apagado → el vigilante cambia y vuelve; navegador y Docker siguen
-  respondiendo en las mismas direcciones.
+- 48 pruebas con comandos falsos (tests/test_watch.sh, test_switch.sh, test_clients.sh…).
+- Real, fase 1: el navegador de esta sesión de Claude siguió funcionando tras reiniciar el túnel
+  (sin reconectar el MCP).
+- Real, fase 2: con un perfil inexistente como preferido y activo, el temporizador de systemd pasó
+  a «casa» en ~1 min; Docker respondió desde la laptop.
+- Real, fase 3: `disable`/`enable clients` quitó y volvió a registrar el MCP en Claude, opencode y
+  hermes. Hermes arranca los MCP con un PATH reducido: `browser-mcp.sh` añade las rutas de Node.

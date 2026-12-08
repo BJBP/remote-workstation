@@ -5,7 +5,8 @@ setup_env() {
   TEST_DIR="$(mktemp -d)"
   export WS_CONFIG_DIR="$TEST_DIR/cfg" WS_SSH_CONFIG="$TEST_DIR/ssh_config"
   export WS_CLAUDE_CONFIG="$TEST_DIR/claude.json" FAKE_LOG="$TEST_DIR/calls.log" WS_LANG=es
-  export WS_SYSTEMD_DIR="$TEST_DIR/systemd"
+  export WS_SYSTEMD_DIR="$TEST_DIR/systemd" WS_OPENCODE_CONFIG="$TEST_DIR/opencode.json"
+  export WS_HERMES_CONFIG="$TEST_DIR/hermes.yaml"
   export HOME="$TEST_DIR/home" PATH="$WS_ROOT/tests/fakes:$PATH"
   mkdir -p "$WS_CONFIG_DIR/hosts" "$WS_CONFIG_DIR/config" "$HOME/.ssh"
   printf 'k' >"$HOME/.ssh/id_ed25519" && printf 'ssh-ed25519 KEY test\n' >"$HOME/.ssh/id_ed25519.pub"

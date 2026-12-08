@@ -59,7 +59,7 @@ server_load() {
   local file
   file="$(ws_config_dir)/config/server.env"
   LOCAL_COMPOSE_DIRS="" DOCKER_DEFAULT=yes LOCAL_CDP_PORT=9222 PLAYWRIGHT_MCP_VERSION=0.0.86
-  CLIENTS="claude" LOCAL_FALLBACK=yes RETURN_TO_PREFERRED=no
+  CLIENTS="claude opencode hermes" LOCAL_FALLBACK=yes RETURN_TO_PREFERRED=no
   # shellcheck source=/dev/null
   [[ -f "$file" ]] && source "$file"
   return 0

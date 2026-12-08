@@ -16,26 +16,36 @@ Cada `modules/<nombre>.sh` define `MOD_NAME`, `mod_status`, `mod_enable` y `mod_
 
 | Ruta | Qué hace |
 |---|---|
-| `workstation.sh` | lanzador y comandos (`status`, `setup`, `enable`, `disable`, `use`, `hosts`) |
-| `lib/i18n.sh` | catálogo de textos: `t CLAVE args` |
-| `lib/ui.sh` | filas de estado y errores |
-| `lib/host.sh` | perfiles `hosts/<máquina>.env`, máquina activa, `config/server.env` |
-| `lib/tunnel.sh` | túnel SSH al puerto CDP del navegador |
-| `lib/reach.sh` | ping por Tailscale y sugerencia de otra máquina que responda |
-| `modules/network.sh` | Tailscale y ping a la estación |
-| `modules/ssh.sh` | bloque marcado en `~/.ssh/config` |
-| `modules/docker.sh` | contexto de Docker y predeterminado |
-| `modules/browser.sh` | MCP `remote-browser` en Claude Code |
+| `workstation.sh` | lanzador y comandos (`status`, `setup`, `enable`, `disable`, `use`, `order`, `watch`) |
+| `lib/i18n.sh` · `lib/ui.sh` | catálogo de textos (`t CLAVE args`) · filas de estado y errores |
+| `lib/host.sh` | perfiles `hosts/<máquina>.env`, destino activo (`local` = este servidor), `config/server.env` |
+| `lib/order.sh` | orden de preferencia (`config/order`) y modo (`.mode`: auto/manual) |
+| `lib/reach.sh` | ping por Tailscale y dirección de un perfil |
+| `lib/target.sh` | direcciones fijas: contexto `remote` y túnel; `target_apply` las reapunta |
+| `lib/switch.sh` | `switch_to` y la lógica del modo automático (`watch_once`, con bloqueo) |
+| `lib/events.sh` | registro de cambios (`.events.log`) |
+| `lib/status.sh` | vista de estado: modo, máquinas (ping en paralelo), servicios, cambios |
+| `lib/systemd.sh` | unidades de usuario de systemd (túnel, vigilante) |
+| `modules/ssh.sh` | un bloque marcado por máquina en `~/.ssh/config` |
+| `modules/docker.sh` | contexto `remote` y si es el predeterminado |
+| `modules/browser.sh` | servicio del túnel `localhost:9222` → máquina activa |
+| `modules/clients.sh` | registra `remote-browser` en los clientes de `CLIENTS` |
+| `modules/watcher.sh` | temporizador que ejecuta `workstation.sh watch` cada minuto |
 | `modules/local-containers.sh` | Compose de este servidor (parar/arrancar) |
-| `bin/browser-mcp.sh` | servidor MCP: túnel + Playwright MCP |
-| `remote/setup.sh` | se ejecuta EN la estación: SSH, clave, Tailscale |
-| `remote/start-browser.sh` | se ejecuta EN la estación: Chromium con puerto 9222 |
+| `clients/<cliente>.sh` | adaptadores: `claude`, `opencode`, `hermes` |
+| `bin/browser-mcp.sh` | servidor MCP stdio: Playwright MCP sobre `localhost:9222` |
+| `bin/tunnel.sh` | lo ejecuta el servicio del túnel |
+| `remote/setup.sh` · `remote/start-browser.sh` | se ejecutan EN cada máquina (en Windows, dentro de WSL) |
 | `locale/es.sh`, `locale/en.sh` | textos visibles (mismas claves en ambos) |
 | `tests/` | `run.sh`, comandos falsos en `tests/fakes/`, `test_*.sh` |
+
+Un cliente MCP nuevo = un archivo `clients/<nombre>.sh` con `client_installed`, `client_registered`,
+`client_register` y `client_unregister`, y su nombre en `CLIENTS`.
 
 ## Reglas del proyecto
 
 - Textos visibles solo en `locale/*.sh`; una prueba exige las mismas claves en ambos idiomas.
-- `hosts/*.env` y `config/server.env` tienen IPs y rutas: no se suben (solo los `example`).
+- `hosts/*.env`, `config/server.env`, `config/order` y los archivos de estado (`.active-host`, `.mode`,
+  `.events.log`) son locales: no se suben (solo los `example`).
 - Probar con `./tests/run.sh`: usa comandos falsos y no toca la configuración real.
 - `bin/browser-mcp.sh` escribe en stdout solo el protocolo MCP; todo lo demás va a stderr.

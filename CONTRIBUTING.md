@@ -18,6 +18,12 @@ your real SSH, Docker or Claude Code configuration. ShellCheck runs too if it is
 2. Add `<name>` to `MODULES` in `workstation.sh` (and to `SETUP_MODULES` if `setup` should run it).
 3. Add a `tests/test_<name>.sh` file with `test_*` functions.
 
+## Add an MCP client
+
+Create `clients/<name>.sh` defining `client_installed`, `client_registered`, `client_register` and
+`client_unregister` (they receive `MCP_NAME` and `MCP_COMMAND`), add `<name>` to the default `CLIENTS`
+in `lib/host.sh`, and test it in `tests/test_clients.sh` with a fake command in `tests/fakes/`.
+
 ## Rules
 
 - Code, comments and file names in English.

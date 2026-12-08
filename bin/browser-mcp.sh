@@ -10,9 +10,15 @@ source "$WS_ROOT/lib/host.sh"
 
 # Snapshots and screenshots go here instead of the caller's working directory.
 OUTPUT_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/remote-workstation/playwright"
+# Some clients (e.g. hermes) start MCP servers with a reduced PATH: add the usual Node locations.
+PATH="$PATH:$HOME/.local/bin:/usr/local/bin"
 
 i18n_load
 server_load
+if ! command -v npx >/dev/null; then
+  ui_error "$(t npx_missing)"
+  exit 1
+fi
 # Playwright MCP connects on the first tool call, so a browser that comes back later still works.
 if ! curl -sf --max-time 2 "http://localhost:${LOCAL_CDP_PORT}/json/version" >/dev/null; then
   ui_error "$(t browser_endpoint_down "$LOCAL_CDP_PORT")"

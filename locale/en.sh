@@ -84,4 +84,5 @@ Modules: ssh docker browser clients watcher local-containers
   [watcher_removed]='uninstalled'
   [mode_auto_on]='Automatic mode; active host: %s'
   [use_auto_hint]='to go back to automatic: ./workstation.sh use auto'
+  [npx_missing]='npx (Node.js) not found: install it to use the remote browser'
 )
