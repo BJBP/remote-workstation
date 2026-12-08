@@ -17,9 +17,15 @@ host_list() {
 
 # Prints the active profile: the one saved by "use", or the first one available.
 host_active() {
-  local saved
+  local saved first=""
   saved="$(ws_config_dir)/.active-host"
-  if [[ -f "$saved" ]]; then cat "$saved"; else host_list | head -n 1; fi
+  if [[ -f "$saved" ]]; then
+    cat "$saved"
+  else
+    # No "| head": under pipefail, SIGPIPE would make the caller exit silently.
+    read -r first < <(host_list) || true
+    printf '%s' "$first"
+  fi
 }
 
 host_load() {
