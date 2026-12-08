@@ -8,6 +8,7 @@ source "$WS_ROOT/lib/i18n.sh"
 source "$WS_ROOT/lib/ui.sh"
 source "$WS_ROOT/lib/host.sh"
 source "$WS_ROOT/lib/tunnel.sh"
+source "$WS_ROOT/lib/reach.sh"
 
 MODULES=(network ssh docker browser local-containers)
 SETUP_MODULES=(network ssh docker browser)
@@ -39,6 +40,19 @@ cmd_status() {
   run_each status "${MODULES[@]}"
 }
 
+# Switches the active host and closes the browser tunnel that still points to the previous one.
+cmd_use() {
+  local previous="" previous_port=""
+  if host_load 2>/dev/null; then previous="$HOST_NAME" previous_port="$CDP_PORT"; fi
+  host_use "$1" || return 1
+  printf ' ✔ %s\n' "$(t host_switched "$1")"
+  if [[ -n "$previous" && "$previous" != "$1" ]]; then
+    tunnel_close "$previous_port"
+    printf ' ✔ %s\n' "$(t tunnel_closed "$previous")"
+  fi
+  printf '   → %s\n   → %s\n' "$(t use_setup_hint "$1")" "$(t use_mcp_hint)"
+}
+
 cmd_hosts() {
   local active name
   active="$(host_active)"
@@ -59,7 +73,7 @@ main() {
       host_load && run_each "$cmd" "$@" ;;
     use)
       [[ $# -eq 1 ]] || { t usage; return 1; }
-      host_use "$1" && printf ' ✔ %s\n' "$(t host_switched "$1")" ;;
+      cmd_use "$1" ;;
     hosts) cmd_hosts ;;
     help | -h | --help) t usage ;;
     *) t usage; return 1 ;;

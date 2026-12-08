@@ -1,1 +1,13 @@
-fake
+#!/usr/bin/env bash
+# Fake tailscale for tests: logs the call; "ping" fails for addresses listed in FAKE_TAILSCALE_DOWN
+# (space-separated) and answers "pong ... in 5ms" for any other address.
+printf 'tailscale %s\n' "$*" >>"${FAKE_LOG:-/dev/null}"
+addr="${*: -1}"
+if [[ "${1:-}" == "ping" ]]; then
+  if [[ " ${FAKE_TAILSCALE_DOWN:-} " == *" $addr "* ]]; then
+    echo "ping timed out" >&2
+    exit 1
+  fi
+  printf 'pong from fake (%s) via DERP(test) in 5ms\n' "$addr"
+fi
+exit 0
