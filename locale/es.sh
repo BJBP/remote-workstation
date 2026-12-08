@@ -1,34 +1,29 @@
 # Spanish message catalog (default language). Values are printf formats.
 MSG=(
   [usage]='Uso: ./workstation.sh [comando]
-  status              estado de cada módulo (por defecto)
-  setup               activa network, ssh, docker y browser
-  enable MÓDULO...    activa módulos
-  disable MÓDULO...   desactiva módulos
-  use MÁQUINA         cambia la máquina activa (hosts/<máquina>.env)
-  hosts               lista las máquinas configuradas
-Módulos: network ssh docker browser local-containers
+  status                estado de máquinas y servicios (por defecto)
+  setup                 activa ssh, docker, browser, clients y watcher
+  enable MÓDULO...      activa módulos
+  disable MÓDULO...     desactiva módulos
+  use auto              modo automático: elige la primera máquina que responda
+  use MÁQUINA | local   fija una máquina (local = este servidor)
+  order [MÁQUINA...]    muestra o cambia el orden de preferencia
+  watch                 una revisión del modo automático (la usa el vigilante)
+Módulos: ssh docker browser clients watcher local-containers
 '
-  [active_host]='Máquina activa: %s (%s@%s)'
   [host_missing]='Máquina «%s» no encontrada. Crea %s a partir de hosts/example.env'
   [host_invalid]='Faltan HOST_ADDR o HOST_USER en %s'
   [host_switched]='Máquina activa: %s'
-  [use_setup_hint]='si es la primera vez: ./workstation.sh setup'
   [module_unknown]='Módulo «%s» desconocido. Disponibles: %s'
   [enable_hint]='./workstation.sh enable %s'
   [net_no_tailscale]='Tailscale no está instalado en este servidor'
   [net_install_hint]='curl -fsSL https://tailscale.com/install.sh | sh && sudo tailscale up'
-  [net_ok]='conectada (%s)'
-  [net_unreachable]='%s no responde'
-  [net_unreachable_hint]='enciende la máquina remota y revisa «tailscale status» en ambas'
   [skipped_offline]='omitido: la máquina no responde'
-  [suggest_host]='«%s» sí responde (%s)'
+  [suggest_host]='«%s» sí responde'
   [suggest_none]='Ninguna otra máquina responde'
-  [suggest_local]='Docker en este servidor: ./workstation.sh disable docker'
-  [net_disable_hint]='para salir de la red: sudo tailscale down (en esta máquina o en la remota)'
   [ssh_off]='sin configurar en ~/.ssh/config'
-  [ssh_ok]='acceso sin contraseña'
-  [ssh_denied]='la máquina remota rechaza la clave'
+  [ssh_ok]='acceso sin contraseña a %s'
+  [ssh_denied]='«%s» rechaza la clave'
   [ssh_denied_hint]='autoriza la clave con remote/setup.sh en la máquina remota'
   [ssh_key_hint]='En la máquina remota, desde una copia de este proyecto, ejecuta:'
   [ssh_removed]='bloque quitado de ~/.ssh/config'
@@ -60,7 +55,6 @@ Módulos: network ssh docker browser local-containers
   [start_browser_usage]='Uso: ./remote/start-browser.sh [--autostart on|off]
 '
   [target_local]='este servidor'
-  [net_local]='sin máquina remota: se usa este servidor'
   [not_applicable_local]='no aplica (se usa este servidor)'
   [browser_no_host]='sin máquina disponible'
   [browser_endpoint_down]='El navegador no responde en localhost:%s; revisa ./workstation.sh status'
@@ -68,4 +62,26 @@ Módulos: network ssh docker browser local-containers
   [clients_none]='ningún cliente instalado (%s)'
   [clients_removed]='quitado de los clientes'
   [client_failed]='no se pudo registrar en %s'
+  [mode_auto]='Modo: automático (%s)'
+  [mode_manual]='Modo: fijo en «%s» (para volver: ./workstation.sh use auto)'
+  [section_machines]='MÁQUINAS'
+  [section_services]='SERVICIOS'
+  [section_events]='ÚLTIMOS CAMBIOS'
+  [active_mark]='activa'
+  [machine_ok]='responde (%s)'
+  [machine_down]='no responde'
+  [machine_local]='respaldo: solo Docker'
+  [suggest_auto]='El vigilante pasará a otra máquina en menos de 1 minuto'
+  [ev_switch]='%s → %s (%s)'
+  [reason_down]='no responde'
+  [reason_back]='volvió una máquina'
+  [reason_preferred]='volvió la preferida'
+  [reason_manual]='cambio manual'
+  [watcher_off]='sin instalar (sin cambio automático)'
+  [watcher_stopped]='instalado pero detenido'
+  [watcher_ok]='revisa cada minuto'
+  [watcher_paused]='en pausa: modo fijo'
+  [watcher_removed]='desinstalado'
+  [mode_auto_on]='Modo automático; máquina activa: %s'
+  [use_auto_hint]='para volver al automático: ./workstation.sh use auto'
 )

@@ -1,34 +1,29 @@
 # English message catalog. Values are printf formats.
 MSG=(
   [usage]='Usage: ./workstation.sh [command]
-  status              status of every module (default)
-  setup               enables network, ssh, docker and browser
-  enable MODULE...    enables modules
-  disable MODULE...   disables modules
-  use HOST            switches the active host (hosts/<host>.env)
-  hosts               lists configured hosts
-Modules: network ssh docker browser local-containers
+  status                status of hosts and services (default)
+  setup                 enables ssh, docker, browser, clients and watcher
+  enable MODULE...      enables modules
+  disable MODULE...     disables modules
+  use auto              automatic mode: picks the first host that answers
+  use HOST | local      pins a host (local = this server)
+  order [HOST...]       shows or changes the preference order
+  watch                 one automatic-mode check (used by the watcher)
+Modules: ssh docker browser clients watcher local-containers
 '
-  [active_host]='Active host: %s (%s@%s)'
   [host_missing]='Host "%s" not found. Create %s from hosts/example.env'
   [host_invalid]='HOST_ADDR or HOST_USER missing in %s'
   [host_switched]='Active host: %s'
-  [use_setup_hint]='first time: ./workstation.sh setup'
   [module_unknown]='Unknown module "%s". Available: %s'
   [enable_hint]='./workstation.sh enable %s'
   [net_no_tailscale]='Tailscale is not installed on this server'
   [net_install_hint]='curl -fsSL https://tailscale.com/install.sh | sh && sudo tailscale up'
-  [net_ok]='connected (%s)'
-  [net_unreachable]='%s does not answer'
-  [net_unreachable_hint]='turn the remote machine on and check "tailscale status" on both'
   [skipped_offline]='skipped: the host does not answer'
-  [suggest_host]='"%s" answers (%s)'
+  [suggest_host]='"%s" answers'
   [suggest_none]='No other host answers'
-  [suggest_local]='Docker on this server: ./workstation.sh disable docker'
-  [net_disable_hint]='to leave the network: sudo tailscale down (here or on the remote)'
   [ssh_off]='not configured in ~/.ssh/config'
-  [ssh_ok]='passwordless login'
-  [ssh_denied]='the remote machine rejects the key'
+  [ssh_ok]='passwordless login to %s'
+  [ssh_denied]='"%s" rejects the key'
   [ssh_denied_hint]='authorize the key with remote/setup.sh on the remote machine'
   [ssh_key_hint]='On the remote machine, from a copy of this project, run:'
   [ssh_removed]='block removed from ~/.ssh/config'
@@ -60,7 +55,6 @@ Modules: network ssh docker browser local-containers
   [start_browser_usage]='Usage: ./remote/start-browser.sh [--autostart on|off]
 '
   [target_local]='this server'
-  [net_local]='no remote host: using this server'
   [not_applicable_local]='not applicable (using this server)'
   [browser_no_host]='no host available'
   [browser_endpoint_down]='The browser does not answer on localhost:%s; check ./workstation.sh status'
@@ -68,4 +62,26 @@ Modules: network ssh docker browser local-containers
   [clients_none]='no client installed (%s)'
   [clients_removed]='removed from the clients'
   [client_failed]='could not register in %s'
+  [mode_auto]='Mode: automatic (%s)'
+  [mode_manual]='Mode: pinned to "%s" (to go back: ./workstation.sh use auto)'
+  [section_machines]='HOSTS'
+  [section_services]='SERVICES'
+  [section_events]='RECENT SWITCHES'
+  [active_mark]='active'
+  [machine_ok]='answers (%s)'
+  [machine_down]='does not answer'
+  [machine_local]='fallback: Docker only'
+  [suggest_auto]='The watcher will move to another host within 1 minute'
+  [ev_switch]='%s → %s (%s)'
+  [reason_down]='not answering'
+  [reason_back]='a host came back'
+  [reason_preferred]='the preferred host came back'
+  [reason_manual]='manual switch'
+  [watcher_off]='not installed (no automatic switching)'
+  [watcher_stopped]='installed but stopped'
+  [watcher_ok]='checks every minute'
+  [watcher_paused]='paused: pinned mode'
+  [watcher_removed]='uninstalled'
+  [mode_auto_on]='Automatic mode; active host: %s'
+  [use_auto_hint]='to go back to automatic: ./workstation.sh use auto'
 )

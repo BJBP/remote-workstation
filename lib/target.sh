@@ -1,7 +1,6 @@
 # Stable endpoints that always point at the active target: a host profile, or "local" (this server).
 # Docker context "remote" and the browser tunnel service; target_apply NAME re-points both.
 REMOTE_CONTEXT=remote
-TUNNEL_UNIT=remote-workstation-tunnel.service
 LOCAL_TARGET=local
 
 target_docker_endpoint() {

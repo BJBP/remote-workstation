@@ -1,5 +1,10 @@
 # User-level systemd units of this project (WS_SYSTEMD_DIR overrides ~/.config/systemd/user).
+# Project units: TUNNEL_UNIT (browser tunnel), WATCH_SERVICE/WATCH_TIMER (host watcher).
 # unit_install NAME CONTENT · unit_enable_now NAME · unit_remove NAME · unit_installed/active/restart NAME
+
+TUNNEL_UNIT=remote-workstation-tunnel.service
+WATCH_SERVICE=remote-workstation-watch.service
+WATCH_TIMER=remote-workstation-watch.timer
 
 systemd_dir() { printf '%s' "${WS_SYSTEMD_DIR:-$HOME/.config/systemd/user}"; }
 

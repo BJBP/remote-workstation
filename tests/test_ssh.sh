@@ -26,3 +26,14 @@ test_rejected_key_prints_setup_command() {
   out="$(FAKE_RC_SSH=255 ws enable ssh 2>&1)" && fail "debía fallar"
   assert_contains "$out" './remote/setup.sh "ssh-ed25519 KEY test"'
 }
+
+test_enable_writes_every_host_and_drops_deleted_ones() {
+  write_host oficina 100.64.0.2
+  ws enable ssh >/dev/null
+  rm "$WS_CONFIG_DIR/hosts/oficina.env"
+  write_host casa 100.64.0.3
+  ws enable ssh >/dev/null
+  assert_contains "$(cat "$WS_SSH_CONFIG")" "Host casa"
+  assert_contains "$(cat "$WS_SSH_CONFIG")" "Host laptop"
+  assert_not_contains "$(cat "$WS_SSH_CONFIG")" "Host oficina"
+}

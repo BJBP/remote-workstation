@@ -10,7 +10,7 @@ test_use_switches_active_host() {
   write_host oficina 100.64.0.2
   ws use oficina >/dev/null
   assert_eq "$(cat "$WS_CONFIG_DIR/.active-host")" "oficina"
-  assert_contains "$(ws hosts)" " * oficina"
+  assert_contains "$(ws hosts)" "oficina  ← activa"
 }
 
 test_hosts_hides_example() {

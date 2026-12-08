@@ -1,5 +1,5 @@
 # Host reachability over Tailscale. host_ping ADDR prints the latency (fails if no answer);
-# host_suggest CURRENT prints "name addr" of the first other profile that answers.
+# host_addr NAME reads a profile's address without touching the loaded host.
 REACH_TIMEOUT=5s   # 3s gave false negatives while Tailscale re-established an idle path
 
 host_ping() {
@@ -17,17 +17,4 @@ host_addr() {
     # shellcheck source=/dev/null
     source "$(host_file "$1")" && printf '%s' "${HOST_ADDR:-}"
   )
-}
-
-host_suggest() {
-  local current="$1" name addr
-  while read -r name; do
-    [[ "$name" == "$current" ]] && continue
-    addr="$(host_addr "$name")"
-    if [[ -n "$addr" ]] && host_reachable "$addr"; then
-      printf '%s %s\n' "$name" "$addr"
-      return 0
-    fi
-  done < <(host_list)
-  return 1
 }

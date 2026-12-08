@@ -1,6 +1,6 @@
 # Plan: varias máquinas con cambio automático
 
-**Estado:** en curso (2026-12-08).
+**Estado:** en curso (2026-12-08). Fases 1 y 2 hechas.
 
 ## Objetivo
 Dos estaciones (casa: Linux Mint, casi siempre encendida pero con cortes de internet; trabajo:

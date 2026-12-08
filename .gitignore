@@ -3,6 +3,10 @@ hosts/*.env
 !hosts/example.env
 config/server.env
 .active-host
+.mode
+.events.log
+.lock
+config/order
 
 # Playwright MCP snapshots
 .playwright-mcp/
