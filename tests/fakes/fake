@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Fake command for tests (symlinked as ssh, docker, claude...). Logs "<name> <args>" to FAKE_LOG.
+# Output/exit code come from FAKE_OUT_<NAME>[_<ARG1>[_<ARG2>]] and FAKE_RC_..., most specific first.
+name="$(basename "$0")"
+printf '%s %s\n' "$name" "$*" >>"${FAKE_LOG:-/dev/null}"
+
+sanitize() { local value="${1^^}"; printf '%s' "${value//[^A-Z0-9]/_}"; }
+base="$(sanitize "$name")"
+candidates=("${base}_$(sanitize "${1:-}")_$(sanitize "${2:-}")" "${base}_$(sanitize "${1:-}")" "$base")
+
+lookup() {
+  local prefix="$1" suffix var
+  for suffix in "${candidates[@]}"; do
+    var="${prefix}_${suffix}"
+    if [[ -n "${!var+set}" ]]; then printf '%s' "${!var}"; return 0; fi
+  done
+  return 1
+}
+
+out="$(lookup FAKE_OUT)" && printf '%s\n' "$out"
+exit "$(lookup FAKE_RC || printf 0)"
