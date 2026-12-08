@@ -7,9 +7,9 @@ mod_status() {
     ui_row fail "$MOD_NAME" "$(t net_no_tailscale)" "$(t net_install_hint)"
     return 1
   fi
-  local out
-  if out="$(tailscale ping -c 1 --timeout 5s "$HOST_ADDR" 2>&1)"; then
-    ui_row ok "$MOD_NAME" "$(t net_ok "${out##* in }")"
+  local latency
+  if latency="$(host_ping "$HOST_ADDR")"; then
+    ui_row ok "$MOD_NAME" "$(t net_ok "$latency")"
     return 0
   fi
   ui_row fail "$MOD_NAME" "$(t net_unreachable "$HOST_ADDR")" "$(t net_unreachable_hint)"

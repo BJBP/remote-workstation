@@ -12,6 +12,7 @@ source "$WS_ROOT/lib/reach.sh"
 
 MODULES=(network ssh docker browser local-containers)
 SETUP_MODULES=(network ssh docker browser)
+REMOTE_MODULES=(ssh docker browser)   # skipped by status when "network" fails
 
 # Runs mod_<action> of one module in a subshell so modules cannot leak state.
 run_module() {
@@ -34,10 +35,37 @@ run_each() {
   return "$rc"
 }
 
+# Prints which other host answers (or that none does) and the way back to local Docker.
+print_suggestion() {
+  local found name addr
+  if found="$(host_suggest "$HOST_NAME")"; then
+    read -r name addr <<<"$found"
+    printf ' ! %s\n   → ./workstation.sh use %s && ./workstation.sh setup\n' \
+      "$(t suggest_host "$name" "$addr")" "$name"
+  else
+    printf ' ! %s\n' "$(t suggest_none)"
+  fi
+  printf '   → %s\n' "$(t suggest_local)"
+}
+
+# Status of every module; if the host is offline, remote modules are skipped (no timeouts).
 cmd_status() {
   host_load || return 1
   printf '%s\n' "$(t active_host "$HOST_NAME" "$HOST_USER" "$HOST_ADDR")"
-  run_each status "${MODULES[@]}"
+  local module rc=0 online=yes
+  for module in "${MODULES[@]}"; do
+    if [[ "$online" == "no" && " ${REMOTE_MODULES[*]} " == *" $module "* ]]; then
+      ui_row off "$module" "$(t skipped_offline)"
+      continue
+    fi
+    run_module status "$module"
+    if [[ $? -eq 1 ]]; then
+      rc=1
+      [[ "$module" == "network" ]] && online=no
+    fi
+  done
+  [[ "$online" == "yes" ]] || print_suggestion
+  return "$rc"
 }
 
 # Switches the active host and closes the browser tunnel that still points to the previous one.
