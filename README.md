@@ -1,58 +1,61 @@
 # remote-workstation
 
-Usa Docker y el navegador de otra máquina (por ejemplo, tu laptop) desde un servidor pequeño
-donde corre Claude Code. Orquesta herramientas existentes: Tailscale, SSH, contextos de Docker y
+**English** · [Español](README.es.md)
+
+Use Docker and a browser on another machine (for example, your laptop) from a small server where
+Claude Code runs. It orchestrates existing tools: Tailscale, SSH, Docker contexts and
 [Playwright MCP](https://github.com/microsoft/playwright-mcp).
 
 ```
- Servidor (Claude Code)                Estación (laptop)
+ Server (Claude Code)                  Workstation (laptop)
  ┌───────────────────┐  Tailscale  ┌────────────────────┐
  │ docker context ───┼── SSH ─────▶│ Docker Engine      │
  │ remote-browser MCP│             │                    │
- │  localhost:9222 ──┼─ túnel SSH ▶│ Chromium :9222     │
+ │  localhost:9222 ──┼─ SSH tunnel▶│ Chromium :9222     │
  └───────────────────┘             └────────────────────┘
 ```
 
-## Primera vez
+## First time
 
-**En la estación** (Debian/Ubuntu/Mint, con Docker ya instalado), con una copia de este proyecto:
+**On the workstation** (Debian/Ubuntu/Mint with Docker installed), from a copy of this project:
 ```bash
-./remote/setup.sh "<clave pública que muestra el servidor>"
-./remote/start-browser.sh               # abre Chromium con el puerto 9222
-./remote/start-browser.sh --autostart on   # opcional: abrirlo al iniciar sesión
+./remote/setup.sh "<public key shown by the server>"
+./remote/start-browser.sh                  # opens Chromium with port 9222
+./remote/start-browser.sh --autostart on   # optional: open it at login
 ```
 
-**En el servidor:**
+**On the server:**
 ```bash
-cp hosts/example.env hosts/laptop.env      # pon la IP de Tailscale y el usuario
-cp config/server.example.env config/server.env   # opcional: contenedores de este servidor
+cp hosts/example.env hosts/laptop.env            # set the Tailscale IP and user
+cp config/server.example.env config/server.env   # optional: this server's containers
 ./workstation.sh setup
 ```
-Si la clave aún no está autorizada, `setup` muestra el comando exacto para la estación.
-Después reinicia Claude Code para que cargue el MCP `remote-browser`.
+If the key is not authorized yet, `setup` prints the exact command to run on the workstation.
+Then restart Claude Code so it loads the `remote-browser` MCP server.
 
-## Uso diario
+## Daily use
 
 ```bash
-./workstation.sh                      # estado
-./workstation.sh disable browser      # deja de usar el navegador remoto
-./workstation.sh disable docker       # Docker vuelve a este servidor
-./workstation.sh enable local-containers   # arranca los Compose de este servidor
-./workstation.sh use oficina          # cambia a hosts/oficina.env
+./workstation.sh                           # status
+./workstation.sh disable browser           # stop using the remote browser
+./workstation.sh disable docker            # Docker goes back to this server
+./workstation.sh enable local-containers   # start this server's Compose projects
+./workstation.sh use office                # switch to hosts/office.env
 ```
 
-Idioma: español por defecto; `WS_LANG=en ./workstation.sh` para inglés.
+The interface is in Spanish by default; run `WS_LANG=en ./workstation.sh` for English.
 
-## Límites
+## Limits
 
-- Las carpetas montadas (`./src:/app`) no existen en la estación: ver `docs/backlog.md`.
-- El puerto 9222 controla todo el navegador: solo escucha en `localhost` de la estación y se usa
-  por túnel SSH. Usa el perfil aparte (`~/.chrome-claude`) sin tus cuentas personales.
+- Bind mounts (`./src:/app`) do not exist on the workstation: see `docs/backlog.md`.
+- Port 9222 controls the whole browser: it only listens on the workstation's `localhost` and is
+  reached through an SSH tunnel. Use the separate profile (`~/.chrome-claude`) without personal
+  accounts.
 
-## Pruebas
+## Tests
 
 ```bash
 ./tests/run.sh
 ```
 
-Licencia: MIT.
+See [CONTRIBUTING.md](CONTRIBUTING.md). License: [MIT](LICENSE).

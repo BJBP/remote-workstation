@@ -13,10 +13,10 @@ máquina más potente, y poder rehacerlo, desactivarlo o cambiarlo con un comand
 - Bash sin dependencias; módulos con interfaz común en lugar de arquitectura de cebolla.
 - Textos en catálogos `locale/es.sh` (por defecto) y `locale/en.sh`.
 - La laptop es el Docker predeterminado; los contenedores propios del servidor, parados.
-- Repositorio solo local; los `.env` reales no se versionan.
+- Open source en GitHub (MIT); los `.env` reales no se versionan.
 
 ## Pendiente de decidir
-- Subir a GitHub.
+- Nada por ahora.
 
 ## Mockup
 ```

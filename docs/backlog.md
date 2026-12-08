@@ -6,7 +6,10 @@
 - **Primera instalación sin copiar el proyecto a mano**: hoy `remote/` necesita una copia del
   repo en la estación (o `scp` una vez que SSH funciona). Valorar un comando que la envíe.
 - `remote/setup.sh` solo instala SSH con apt (Debian/Ubuntu/Mint).
-- Decidir si se sube a GitHub.
+- **Configuración del usuario fuera del programa** (regla nueva de `Agents`): `hosts/` y
+  `config/server.env` viven hoy en la carpeta del repo (sin subir). Pasar el valor por defecto de
+  `WS_CONFIG_DIR` a `~/.config/remote-workstation` y migrar lo existente.
+- Integración continua (GitHub Actions) con `tests/run.sh` y ShellCheck si llegan contribuciones.
 
 ## Sin probar
 - `remote/setup.sh` completo (pide sudo); en la laptop solo se probó el mensaje de uso. La laptop
