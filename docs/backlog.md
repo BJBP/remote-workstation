@@ -7,7 +7,6 @@
   repo en la estación (o `scp` una vez que SSH funciona). Valorar un comando que la envíe.
 - `remote/setup.sh` solo instala SSH con apt (Debian/Ubuntu/Mint).
 - Integración continua (GitHub Actions) con `tests/run.sh` y ShellCheck si llegan contribuciones.
-
 - **Fase 4 del plan `auto-failover`**: la PC del trabajo con Windows + WSL2 (`remote/windows/`),
   a probar con el usuario delante de esa máquina.
 - `./workstation.sh enable clients` tarda 1–2 min: hermes y opencode arrancan el navegador para
@@ -18,6 +17,4 @@
 ## Sin probar
 - `remote/setup.sh` completo (pide sudo); en la laptop solo se probó el mensaje de uso. La laptop
   se preparó a mano antes de crear el proyecto. `remote/start-browser.sh` sí se probó.
-- El MCP `remote-browser` se probó por stdio (navegó a example.com en la laptop), pero no aún
-  dentro de una sesión de Claude Code: requiere reiniciarla.
 - ShellCheck no está instalado en el servidor; `tests/run.sh` lo usa si existe.
