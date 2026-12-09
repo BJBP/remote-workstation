@@ -9,6 +9,7 @@ MSG=(
   use HOST | local      pins a host (local = this server)
   order [HOST...]       shows or changes the preference order
   watch                 one automatic-mode check (used by the watcher)
+  tui                   interactive screen to view and switch hosts
 Modules: ssh docker browser clients watcher local-containers
 '
   [host_missing]='Host "%s" not found. Create %s from hosts/example.env'
@@ -84,5 +85,15 @@ Modules: ssh docker browser clients watcher local-containers
   [watcher_removed]='uninstalled'
   [mode_auto_on]='Automatic mode; active host: %s'
   [use_auto_hint]='to go back to automatic: ./workstation.sh use auto'
+  [tui_active]='● active'
+  [tui_last]='Last: %s'
+  [tui_none]='none'
+  [tui_svc_docker]='Docker'
+  [tui_svc_browser]='Browser'
+  [tui_svc_watcher]='Watcher'
+  [tui_keys_1]='↑↓ pick  Enter use  a auto'
+  [tui_keys_2]='i autostart  q quit'
+  [tui_confirm]='%s does not answer. Use it anyway? (y/n) '
+  [tui_switching]='Switching to %s…'
   [npx_missing]='npx (Node.js) not found: install it to use the remote browser'
 )

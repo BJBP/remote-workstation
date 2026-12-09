@@ -1,6 +1,6 @@
 # Plan: TUI para cambiar de máquina, con inicio al encender la laptop
 
-**Estado:** aprobado (2026-12-08), sin empezar.
+**Estado:** fase 1 hecha (2026-12-09); falta la fase 2 (lanzador en la laptop).
 
 ## Objetivo
 Ver el estado y cambiar de máquina desde una pantalla de terminal (TUI) que se abre sola al iniciar
@@ -56,6 +56,9 @@ Estados:
   `tests/test_tui.sh`.
 
 ## Verificación
+- Fase 1 (delegada a opencode, 2 reintentos): 61 pruebas; marco alineado por caracteres; recogida
+  de datos ~6 s solo al arrancar y cada 10 s, dibujo 0,3–0,7 s; probada en una terminal real
+  (flecha mueve «▶», `q` sale con 0). La tecla `i` sale con código 10 para el lanzador de la fase 2.
 - Pruebas con comandos falsos: render con una y varias máquinas, máquina activa marcada, teclas
   (↑↓, Enter, a, q), confirmación si la máquina no responde.
 - Real: abrir la TUI por SSH desde la laptop de casa y cambiar entre `casa` y `local`.

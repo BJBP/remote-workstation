@@ -50,3 +50,17 @@ watch_locked() {
     watch_once
   ) 9>"$(ws_config_dir)/.lock"
 }
+
+# "use auto" returns to automatic mode; "use HOST" or "use local" pins a target (manual mode).
+cmd_use() {
+  if [[ "$1" == "auto" ]]; then
+    mode_set auto
+    watch_locked
+    printf ' ✔ %s\n' "$(t mode_auto_on "$(target_label "$(host_active)")")"
+    return 0
+  fi
+  [[ "$1" == "local" || -f "$(host_file "$1")" ]] || { host_use "$1"; return 1; }
+  mode_set manual
+  switch_to "$1" "$(t reason_manual)" || return 1
+  printf ' ✔ %s\n   → %s\n' "$(t host_switched "$(target_label "$1")")" "$(t use_auto_hint)"
+}

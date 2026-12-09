@@ -16,13 +16,14 @@ Cada `modules/<nombre>.sh` define `MOD_NAME`, `mod_status`, `mod_enable` y `mod_
 
 | Ruta | Qué hace |
 |---|---|
-| `workstation.sh` | lanzador y comandos (`status`, `setup`, `enable`, `disable`, `use`, `order`, `watch`) |
+| `workstation.sh` | lanzador y comandos (`status`, `setup`, `enable`, `disable`, `use`, `order`, `watch`, `tui`) |
 | `lib/i18n.sh` · `lib/ui.sh` | catálogo de textos (`t CLAVE args`) · filas de estado y errores |
 | `lib/host.sh` | perfiles `hosts/<máquina>.env`, destino activo (`local` = este servidor), `config/server.env` |
 | `lib/order.sh` | orden de preferencia (`config/order`) y modo (`.mode`: auto/manual) |
 | `lib/reach.sh` | ping por Tailscale y dirección de un perfil |
 | `lib/target.sh` | direcciones fijas: contexto `remote` y túnel; `target_apply` las reapunta |
-| `lib/switch.sh` | `switch_to` y la lógica del modo automático (`watch_once`, con bloqueo) |
+| `lib/switch.sh` | `cmd_use`, `switch_to` y la lógica del modo automático (`watch_once`, con bloqueo) |
+| `lib/tui.sh` · `lib/tui_render.sh` | TUI: recogida de datos, teclas y bucle · dibujo del marco por caracteres |
 | `lib/events.sh` | registro de cambios (`.events.log`) |
 | `lib/status.sh` | vista de estado: modo, máquinas (ping en paralelo), servicios, cambios |
 | `lib/systemd.sh` | unidades de usuario de systemd (túnel, vigilante) |

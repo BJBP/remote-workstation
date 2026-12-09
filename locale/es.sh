@@ -9,6 +9,7 @@ MSG=(
   use MÁQUINA | local   fija una máquina (local = este servidor)
   order [MÁQUINA...]    muestra o cambia el orden de preferencia
   watch                 una revisión del modo automático (la usa el vigilante)
+  tui                   pantalla interactiva para ver y cambiar de máquina
 Módulos: ssh docker browser clients watcher local-containers
 '
   [host_missing]='Máquina «%s» no encontrada. Crea %s a partir de hosts/example.env'
@@ -84,5 +85,15 @@ Módulos: ssh docker browser clients watcher local-containers
   [watcher_removed]='desinstalado'
   [mode_auto_on]='Modo automático; máquina activa: %s'
   [use_auto_hint]='para volver al automático: ./workstation.sh use auto'
+  [tui_active]='● activa'
+  [tui_last]='Último: %s'
+  [tui_none]='ninguno'
+  [tui_svc_docker]='Docker'
+  [tui_svc_browser]='Navegador'
+  [tui_svc_watcher]='Vigilante'
+  [tui_keys_1]='↑↓ elegir  Enter usar  a auto'
+  [tui_keys_2]='i inicio al encender  q salir'
+  [tui_confirm]='%s no responde. ¿Usarla igual? (s/n) '
+  [tui_switching]='Cambiando a %s…'
   [npx_missing]='No se encontró npx (Node.js): instálalo para usar el navegador remoto'
 )
