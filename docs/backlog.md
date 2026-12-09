@@ -18,3 +18,5 @@
 - `remote/setup.sh` completo (pide sudo); en la laptop solo se probó el mensaje de uso. La laptop
   se preparó a mano antes de crear el proyecto. `remote/start-browser.sh` sí se probó.
 - ShellCheck no está instalado en el servidor; `tests/run.sh` lo usa si existe.
+- Inicio automático de Chromium en la laptop de casa (`start-browser.sh --autostart on`, 2026-12-09):
+  instalado, falta comprobarlo tras un reinicio real.
